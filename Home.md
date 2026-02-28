@@ -1,5 +1,3 @@
-Welcome to the VibeNVR wiki!
-
 # Welcome to the VibeNVR Wiki! 📹
 
 VibeNVR is a modern, modular, and containerized video surveillance system designed to manage IP cameras, recordings, motion detection, and a unified event timeline. 
@@ -8,9 +6,10 @@ This Wiki serves as the extended documentation hub for advanced configurations, 
 
 ## 📖 Quick Links
 
-- **[Main Repository & Installation](https://github.com/spupuz/VibeNVR)** - Start here if you are new to VibeNVR! The main `README.md` contains everything you need to get the system up and running via Docker Compose.
-- **Access Recovery Guide (Local Host Access)** - Learn how to securely regain access to your admin account directly from the host terminal if you ever lose your password or 2FA device. *(See the page list in the sidebar).*
-- *(More guides and documentation will be added to the sidebar over time...)*
+- **[Main Repository & Installation](https://github.com/spupuz/VibeNVR)** - Start here if you are new to VibeNVR!
+- **[Installation & Configuration Guide](Installation-and-Configuration)** - Detailed setup guide: Docker installation, complete `.env` reference for all variables, production security checklist, hardware acceleration, and troubleshooting.
+- **[API Documentation](API)** - Detailed reference for integrating with the VibeNVR backend. Learn about the multi-layered authentication (JWT, API Tokens with TTL, and HttpOnly cookies).
+- **[Access Recovery Guide](Access-Recovery)** - Learn how to securely regain access to your admin account directly from the host terminal if you ever lose your password or 2FA device.
 
 ## ⚠️ Important Notes
 
