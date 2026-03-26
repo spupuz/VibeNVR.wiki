@@ -21,10 +21,16 @@ The central logic hub powered by **FastAPI (Python)**.
 The dedicated video processing service. This is the "heavy lifter" of the system:
 - **Stream Ingestion**: Uses **PyAV** (native FFmpeg bindings) for robust RTSP connection management and packet demuxing.
 - **Image Processing**: Leverages **OpenCV (cv2)** for motion detection analysis, text overlays, and dynamic JPEG encoding for legacy previews.
+- **Modular Design**: The engine core is highly modularized (`stream_reader`, `motion_detector`, `recording_manager`, `mask_handler`, `overlay_handler`) for maximum stability.
 - **Security**: Communicates via internal Docker networks and requires a shared `WEBHOOK_SECRET` for backend interaction.
 
 ### 4. Database (PostgreSQL)
 Uses **PostgreSQL 15** for reliable storage of all persistent data, including camera configurations, user settings, and the event timeline.
+
+### 5. Telemetry Worker (Cloudflare Edge)
+A highly modularized Cloudflare Worker repository (`vibenvr-telemetry-worker`) that handles global telemetry, metadata ingestion, and secure dashboarding.
+- **Modularity**: Split securely into dedicated ES modules (`security.js`, `api.js`, `assets.js`, etc.) to stay well below the 1000 LOC limits.
+- **Edge Security**: Provides native strict Content-Security-Policy (CSP) headers and input sanitization at the CDN edge before requests reach the VibeNVR origin.
 
 ---
 
