@@ -129,6 +129,37 @@ List motion events and recordings.
 Download the media file associated with an event.
 - **Auth Required**: Valid `media_token` cookie or JWT.
 
+#### **POST** `/events/bulk-delete`
+Delete multiple individual events and their associated media files in a single request.
+- **Auth Required**: Admin privileges.
+- **Payload Example**:
+  ```json
+  {
+    "event_ids": [42, 43, 44]
+  }
+  ```
+- **Response Example**:
+  ```json
+  {
+    "deleted_count": 3,
+    "errors": []
+  }
+  ```
+
+#### **DELETE** `/events/bulk/all`
+Delete all events in the system, with optional filtering by type.
+- **Query Params**:
+  - `event_type`: (Optional) `video` or `picture`. If omitted, all events are deleted.
+- **Auth Required**: Admin privileges.
+- **Response Example**:
+  ```json
+  {
+    "deleted_count": 150,
+    "deleted_size_mb": 1240.5,
+    "type": "all"
+  }
+  ```
+
 ---
 
 ### 📊 System & Stats (`/stats`)
