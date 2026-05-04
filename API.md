@@ -129,7 +129,7 @@ Create a new camera configuration.
 > **Optional Sub-Streaming**: The `sub_rtsp_url` is completely optional. If left empty, the NVR will simply use the main `rtsp_url` for live previews and grid views. Configuring a sub-stream is recommended only for high-resolution cameras to optimize dashboard performance.
 
 > [!NOTE]
-> **GUI Security**: Starting from **v1.25.3**, the frontend automatically redacts passwords in the `rtsp_url` and `sub_rtsp_url` fields (displayed as `********`). Full URLs pasted into these fields are automatically parsed and their credentials moved to the separate Username/Password fields.
+> **GUI Security**: The frontend automatically redacts passwords in the `rtsp_url` and `sub_rtsp_url` fields (displayed as `********`). Full URLs pasted into these fields are automatically parsed and their credentials moved to the separate Username/Password fields.
 
 #### **PUT** `/cameras/{camera_id}`
 Update an existing camera configuration. Fields are optional (only provided fields are updated).
@@ -156,7 +156,7 @@ VibeNVR supports two primary motion detection engines, configurable per-camera:
 ---
  
 ### ⚙️ Engine Synchronization
-VibeNVR v1.26.0+ features advanced, real-time configuration synchronization between the Backend and the Video Engine. This ensures that critical streaming parameters are applied without restarting processing threads.
+VibeNVR features advanced, real-time configuration synchronization between the Backend and the Video Engine. This ensures that critical streaming parameters are applied without restarting processing threads.
  
 #### **Synchronized Fields**
 The following fields are transmitted to the engine in real-time upon camera update:
@@ -184,7 +184,8 @@ List motion events and recordings.
     "type": "video",
     "file_size": 10485760,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "ai_metadata": "person, motorcycle"
   }
 ]
 ```
@@ -242,7 +243,21 @@ Get comprehensive system health, storage, and resource usage.
   },
   "resources": {
     "cpu_percent": 12.5,
-    "memory_mb": 450.2
+    "memory_mb": 450.2,
+    "engine_cpu": 8.1,
+    "engine_mem_mb": 120.5
+  },
+  "engine": {
+    "status": "ONLINE",
+    "mqtt": {
+      "enabled": true,
+      "host": "192.168.1.50",
+      "connected": true
+    },
+    "ai": {
+      "initialized": true,
+      "hardware": "TPU"
+    }
   },
   "uptime": "5d 12h 30m"
 }
@@ -338,6 +353,20 @@ Retrieve the real-time runtime status of the video engine (Admin only).
 - **Usage**: Diagnostic tool to verify mask synchronization and thread health.
 - **Response**: Map of camera IDs to their engine state.
 
+#### **Global Settings Keys (`/settings`)**
+Commonly used keys for `/settings/{key}`:
+- `mqtt_enabled`: (`true`/`false`)
+- `mqtt_host`: Broker IP/Hostname
+- `mqtt_port`: Broker Port (Default: 1883)
+- `mqtt_username`: Auth Username
+- `mqtt_password`: Auth Password
+- `mqtt_topic_prefix`: Root topic (Default: `vibenvr`)
+- `telemetry_enabled`: (`true`/`false`)
+- `notify_webhook_url`: Global endpoint for notifications
+- `ai_model`: (`YOLOv8`/`MobileNet SSD v2`) Global detection model
+- `ai_hardware`: (`auto`/`cpu`/`tpu`) Global hardware preference
+- `ai_nms_iou_threshold`: (`0.45`) IoU threshold for YOLOv8 NMS
+
 ---
 
 ### 🎮 ONVIF & PTZ (`/onvif`)
@@ -423,7 +452,7 @@ curl -X GET "http://localhost:8080/stats" \
 <img src="http://localhost:8080/media/Camera1/2026-02-21/snap.jpg" />
 ```
 
-*(Current Version: v1.27.0)*
+*(Documentation version: Current)*
 
 ---
 
